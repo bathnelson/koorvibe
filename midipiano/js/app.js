@@ -132,14 +132,14 @@ const CHOIR={
 const CONS={
   m:{k:'nas',d:.07,f:[250,1100,2400,3400],amp:.4}, n:{k:'nas',d:.06,f:[250,1650,2600,3500],amp:.4}, ŋ:{k:'nas',d:.06,f:[250,2000,2700,3500],amp:.38},
   l:{k:'liq',d:.055,f:[360,1300,2700,3600],amp:.6}, r:{k:'r',d:.07,f:[480,1300,2400,3400],amp:.6},
-  j:{k:'liq',d:.045,f:[300,2300,3000,3800],amp:.55}, v:{k:'liq',d:.05,f:[300,950,2300,3400],amp:.45,nf:4000,nq:.6,na:.05},
+  j:{k:'liq',d:.045,f:[300,2300,3000,3800],amp:.55}, v:{k:'liq',d:.05,f:[300,950,2300,3400],amp:.45,nf:3500,nq:.6,na:.015},
   w:{k:'liq',d:.045,f:[300,750,2300,3400],amp:.5},
-  b:{k:'vplo',d:.045,nf:800,nq:1,na:.2}, d:{k:'vplo',d:.04,nf:3200,nq:1,na:.22}, g:{k:'vplo',d:.045,nf:2000,nq:1.4,na:.22},
-  p:{k:'plo',d:.06,nf:900,nq:1,na:.45}, t:{k:'plo',d:.055,nf:4000,nq:1,na:.45}, k:{k:'plo',d:.065,nf:2100,nq:1.5,na:.5},
-  s:{k:'fri',d:.09,nf:6500,nq:1.6,na:.35}, z:{k:'fri',d:.08,nf:6000,nq:1.6,na:.25,amp:.35},
-  ʃ:{k:'fri',d:.09,nf:3000,nq:1.6,na:.4}, ʒ:{k:'fri',d:.08,nf:2800,nq:1.6,na:.28,amp:.35},
-  f:{k:'fri',d:.08,nf:5000,nq:.5,na:.22}, x:{k:'fri',d:.08,nf:1600,nq:1.4,na:.3},
-  h:{k:'h',d:.06,na:.35}
+  b:{k:'vplo',d:.045,nf:800,nq:1,na:.06}, d:{k:'vplo',d:.04,nf:2800,nq:1,na:.06}, g:{k:'vplo',d:.045,nf:1800,nq:1.4,na:.06},
+  p:{k:'plo',d:.06,nf:900,nq:1,na:.12}, t:{k:'plo',d:.055,nf:3200,nq:1,na:.11}, k:{k:'plo',d:.065,nf:1900,nq:1.5,na:.13},
+  s:{k:'fri',d:.07,nf:5200,nq:2.2,na:.075}, z:{k:'fri',d:.07,nf:5000,nq:2.2,na:.05,amp:.35},
+  ʃ:{k:'fri',d:.08,nf:2800,nq:2,na:.09}, ʒ:{k:'fri',d:.07,nf:2600,nq:2,na:.06,amp:.35},
+  f:{k:'fri',d:.07,nf:4000,nq:.6,na:.05}, x:{k:'fri',d:.07,nf:1500,nq:1.4,na:.08},
+  h:{k:'h',d:.06,na:.1}
 };
 // Lettergreep → { on:[medeklinkers], v:[klinkers], co:[medeklinkers] }  (algemene, Latijns geschreven uitspraak)
 const VMAP={a:'a',á:'a',à:'a',â:'a',e:'e',é:'e',è:'e',ê:'e',ë:'e',i:'i',í:'i',ì:'i',î:'i',ï:'i',o:'o',ó:'o',ò:'o',ô:'o',å:'o',
@@ -211,7 +211,8 @@ function choirVoice(m,t,vel,id,gn=1,dur=1,sy=null){
   const needN=[...sy.on,...sy.co].some(k=>CONS[k].na);
   if(needN){
     ns=ctx.createBufferSource();ns.buffer=noise();ns.loop=true;ng=ctx.createGain();ng.gain.value=0;nf=ctx.createBiquadFilter();nf.type='bandpass';
-    ns.connect(nf);nf.connect(ng);ng.connect(out);ns.start(ts,Math.random()*.5);oscs.push(ns);
+    const nlp=ctx.createBiquadFilter();nlp.type='lowpass';nlp.frequency.value=6500;nlp.Q.value=.5; // geen schelle hoogte
+    ns.connect(nf);nf.connect(nlp);nlp.connect(ng);ng.connect(out);ns.start(ts,Math.random()*.5);oscs.push(ns);
   }
   const noiseAt=(C,a,b,vowF2)=>{ // ruis van a tot b
     nf.frequency.setValueAtTime(C.k==='h'?vowF2:C.nf,a);nf.Q.setValueAtTime(C.k==='h'?2:C.nq,a);
