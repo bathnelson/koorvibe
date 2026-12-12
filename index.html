@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koorvibe</title>
+<meta name="description" content="Gratis oefentools voor koorzangers: leer je partij met de MIDI-piano.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe8dc,#16130f);--ink:light-dark(#1d1915,#efe8dc);--mute:light-dark(#6b6157,#a89d90);
+--felt:#8c1d2c;--card:light-dark(#fffaf1,#221d18);--line:light-dark(#d8cdbb,#3a332c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:clamp(28px,6vw,72px) max(5vw,16px)}
+h1{font:700 clamp(40px,7vw,64px)/1 Fraunces,Georgia,serif;margin:0 0 12px}
+.lead{font-size:clamp(18px,2.2vw,21px);color:var(--mute);max-width:46ch;margin:0 0 36px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.tool{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.tool:hover{transform:translateY(-2px);box-shadow:0 14px 30px -16px rgba(0,0,0,.45)}
+.tool:focus-visible{outline:3px solid var(--felt);outline-offset:3px}
+.tool svg{display:block;width:100%;height:auto;background:#151210}
+.tool div{padding:16px 18px 18px}
+.tool h2{font:700 24px/1.15 Fraunces,Georgia,serif;margin:0 0 6px}
+.tool p{margin:0;color:var(--mute);font-size:16px}
+.soon{border-style:dashed;background:transparent;display:flex;align-items:center;justify-content:center;min-height:180px;color:var(--mute);padding:20px;text-align:center}
+footer{margin-top:48px;font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.tool{transition:none}.tool:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Koorvibe</h1>
+  <p class="lead">Gratis oefentools voor koorzangers. Leer je partij, zing mee met de rest van het koor, gewoon in je browser.</p>
+
+  <section class="tools" aria-label="Tools">
+    <a class="tool" href="midipiano/">
+      <svg viewBox="0 0 600 170" role="img" aria-label="Klavier met gekleurde toetsen per stem">
+        <rect x="0" y="0" width="600" height="14" fill="#8c1d2c"/>
+        <g fill="#fbf7ee">
+          <rect x="22" y="14" width="38" height="140" rx="4"/><rect x="64" y="14" width="38" height="140" rx="4"/><rect x="106" y="14" width="38" height="140" rx="4" fill="#c2410c"/>
+          <rect x="148" y="14" width="38" height="140" rx="4"/><rect x="190" y="14" width="38" height="140" rx="4"/><rect x="232" y="14" width="38" height="140" rx="4" fill="#15803d"/>
+          <rect x="274" y="14" width="38" height="140" rx="4"/><rect x="316" y="14" width="38" height="140" rx="4"/><rect x="358" y="14" width="38" height="140" rx="4"/>
+          <rect x="400" y="14" width="38" height="140" rx="4" fill="#1d4ed8"/><rect x="442" y="14" width="38" height="140" rx="4"/><rect x="484" y="14" width="38" height="140" rx="4"/>
+          <rect x="526" y="14" width="38" height="140" rx="4"/>
+        </g>
+        <g fill="#0f0d0c">
+          <rect x="49" y="14" width="26" height="86" rx="3"/><rect x="91" y="14" width="26" height="86" rx="3"/>
+          <rect x="175" y="14" width="26" height="86" rx="3"/><rect x="217" y="14" width="26" height="86" rx="3"/><rect x="259" y="14" width="26" height="86" rx="3" fill="#a21caf"/>
+          <rect x="343" y="14" width="26" height="86" rx="3"/><rect x="385" y="14" width="26" height="86" rx="3"/>
+          <rect x="469" y="14" width="26" height="86" rx="3"/><rect x="511" y="14" width="26" height="86" rx="3"/>
+        </g>
+      </svg>
+      <div>
+        <h2>MIDI-piano</h2>
+        <p>Open een MIDI van je lied, kies je stem en oefen met notenbalk, meelees-tekst, koorklank en metronoom. Of speel gewoon zelf.</p>
+      </div>
+    </a>
+    <div class="tool soon">Meer tools volgen.</div>
+  </section>
+
+  <footer>Koorvibe · alles werkt in je browser, je bestanden blijven op je eigen apparaat.</footer>
+</main>
+</body>
+</html>

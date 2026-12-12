@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simpele piano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;600&family=Noto+Music&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button id="sound" class="sound">Tik hier om het geluid aan te zetten</button>
+
+<header class="topbar">
+  <div class="song">
+    <p class="app">Simpele piano</p>
+    <h1 id="songName">Zelf spelen</h1>
+    <p id="songInfo" class="small">Speel op het klavier, of open een MIDI-bestand om mee te oefenen.</p>
+  </div>
+  <div class="actions">
+    <label class="filebtn">MIDI openen<input id="file" type="file" accept=".mid,.midi,.zip,audio/midi,audio/x-midi,application/zip"></label>
+    <button id="voicesBtn" hidden aria-expanded="false" aria-controls="voices">Stemmen</button>
+    <div class="setwrap">
+      <button id="setBtn" aria-expanded="false" aria-controls="settings">Instellingen</button>
+      <div id="settings" class="settings" hidden>
+        <h2>Klavier</h2>
+        <div class="row" role="group" aria-label="Klank"><span>Klank</span>
+          <button data-snd="piano" aria-pressed="true">Piano</button><button data-snd="orgel" aria-pressed="false">Orgel</button><button data-snd="synth" aria-pressed="false">Synth</button></div>
+        <div class="row"><label for="vol"><span>Volume</span></label><input id="vol" type="range" min="0" max="100" value="70"></div>
+        <div class="row"><button id="sus" aria-pressed="false">Sustain</button><button id="lbl" aria-pressed="true">Notennamen</button></div>
+        <h2>Meespelen</h2>
+        <div class="row"><button id="followBtn" aria-pressed="true">Klavier volgt</button><button id="lyrBtn" aria-pressed="true">Tekst</button><button id="staffBtn" aria-pressed="true">Notenbalk</button></div>
+        <h2>Metronoom</h2>
+        <div class="row" role="group" aria-label="Maatsoort"><span>Maat</span>
+          <button data-beats="2" aria-pressed="false">2/4</button><button data-beats="3" aria-pressed="false">3/4</button><button data-beats="4" aria-pressed="true">4/4</button><button data-beats="6" aria-pressed="false">6/8</button></div>
+        <div class="row"><button id="tap">Tik tempo</button><label for="mvol"><span>Klikvolume</span></label><input id="mvol" type="range" min="0" max="100" value="60"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="layout" id="layout">
+  <section class="stage" aria-label="Podium">
+    <div class="empty" id="empty">
+      <p><b>Oefenen met een lied?</b> Open een MIDI-bestand (een .mid.zip mag ook) of sleep het hierheen. Dan loopt de notenbalk hier mee.</p>
+      <button class="js-demo">Probeer het voorbeeld</button>
+    </div>
+    <div class="lyricline" id="lyricLine" hidden aria-label="Tekst die nu gezongen wordt"></div>
+    <div class="staffbox" id="staffBox" hidden><canvas id="staff" aria-label="Notenbalk die meeloopt met de muziek. Tik om naar dat punt te springen."></canvas></div>
+
+    <div class="case">
+      <div class="top"><span class="brand">Claude &amp; Zonen</span><span class="now"><span id="now">Speel een noot</span> · <span id="oct">C4</span></span></div>
+      <div class="kb">
+        <button id="down" class="side" aria-label="Lager (octaaf omlaag)">‹</button>
+        <div class="kbin"><div class="felt"></div><div class="keys" id="keys" aria-label="Pianoklavier"></div></div>
+        <button id="up" class="side" aria-label="Hoger (octaaf omhoog)">›</button>
+      </div>
+    </div>
+    <p class="hint" id="hint">Toetsenbord: <b>A S D F G H J K L ;</b> zijn de witte toetsen, <b>W E T Y U O P</b> de zwarte. <b>Z</b> en <b>X</b> wisselen van octaaf, spatie is sustain, <b>M</b> zet de metronoom aan of uit.</p>
+  </section>
+
+  <aside class="voices" id="voices" hidden aria-label="Stemmen">
+    <div class="vhead"><h2>Stemmen</h2><button id="voicesClose" class="vclose" aria-label="Stemmen sluiten">Sluiten</button></div>
+    <div class="mine">
+      <label for="mine">Ik zing</label>
+      <select id="mine"><option value="-1">Geen</option></select>
+      <div class="mix" id="mix">
+        <label for="vMine">Mijn stem</label><input id="vMine" type="range" min="0" max="100" step="5" value="100"><output id="vMineO" for="vMine">100%</output>
+        <label for="vOther">Andere stemmen</label><input id="vOther" type="range" min="0" max="100" step="5" value="100"><output id="vOtherO" for="vOther">100%</output>
+      </div>
+    </div>
+    <ul class="tracks" id="tracks"></ul>
+    <div class="kind" role="group" aria-label="Klank per stem"><span>Klank per stem</span>
+      <div class="seg"><button data-kind="klavier" aria-pressed="true">Klavier</button><button data-kind="koor" aria-pressed="false">Koor</button><button data-kind="blazers" aria-pressed="false">Blazers</button></div>
+    </div>
+  </aside>
+</main>
+
+<footer class="transport" aria-label="Afspelen en tempo">
+  <div class="tin">
+    <div class="tplay">
+      <button id="pplay" class="primary" aria-pressed="false" disabled>Afspelen</button>
+      <button id="pstop" disabled>Stop</button>
+      <span class="ptime" id="ptime">0:00 / 0:00</span>
+      <input id="seek" type="range" min="0" max="1" step="0.01" value="0" disabled aria-label="Positie in het lied">
+    </div>
+    <div class="ttempo">
+      <button id="bdown" aria-label="Langzamer">−</button>
+      <input id="tempo" type="range" min="40" max="240" step="1" value="100" aria-label="Tempo">
+      <button id="bup" aria-label="Sneller">+</button>
+      <span class="tval"><b id="tempov">100</b> BPM <small id="tempop" hidden>100%</small></span>
+      <button id="mplay" aria-pressed="false">Metronoom</button>
+      <span class="dots" id="dots" aria-hidden="true"></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/midi-parser.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

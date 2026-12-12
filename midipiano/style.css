@@ -1,0 +1,187 @@
+/* VOICE: warm, ambachtelijk, rustig; een oefeninstrument voor het koor
+   IDEA: een vleugel met lessenaar: bladmuziek (notenbalk) direct boven de toetsen
+   PICTURE: notenbalk + klavier als één podium; stemmen ernaast, afspeelbalk onderaan zoals een muziekspeler
+   COLOUR and TYPE: lakzwart + ivoor + vilt-bordeaux; Fraunces titels, Figtree tekst
+   LAYOUT: bovenbalk (lied, openen, instellingen) · podium + stemmenpaneel · vaste afspeelbalk */
+:root{color-scheme:light dark;--bg:light-dark(#efe8dc,#16130f);--ink:light-dark(#1d1915,#efe8dc);--mute:light-dark(#6b6157,#a89d90);
+--lac:#0f0d0c;--lac2:#2a2522;--felt:#8c1d2c;--ivory:#fbf7ee;--ivory2:#e6dece;--card:light-dark(#fffaf1,#221d18);--line:light-dark(#d8cdbb,#3a332c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2{text-wrap:balance}
+[hidden]{display:none!important}
+
+/* knoppen en invoer */
+button{font:600 15px Figtree,sans-serif;min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true],button.primary{background:var(--felt);border-color:var(--felt);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--felt);outline-offset:2px}
+input[type=range]{accent-color:var(--felt);height:44px}
+select{font:600 15px Figtree,sans-serif;min-height:40px;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.small{margin:0;font-size:14px;color:var(--mute)}
+
+/* bovenbalk */
+.topbar{max-width:1240px;margin:0 auto;padding:max(clamp(16px,3vw,32px),env(safe-area-inset-top)) max(3vw,12px,env(safe-area-inset-right)) 14px max(3vw,12px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px}
+.app{margin:0;font-size:14px;color:var(--mute)}
+.song h1{font:700 clamp(28px,4vw,42px)/1.05 Fraunces,Georgia,serif;margin:0 0 4px;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filebtn{position:relative;display:inline-flex;align-items:center;font:600 15px Figtree,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;background:var(--felt);color:#fff;cursor:pointer}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.filebtn:focus-within{outline:3px solid var(--felt);outline-offset:2px}
+.setwrap{position:relative}
+.settings{position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:min(380px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px 16px;box-shadow:0 18px 40px -12px rgba(0,0,0,.35)}
+.settings h2{font:600 13px Figtree,sans-serif;color:var(--mute);margin:14px 0 6px}
+.settings .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.settings .row>span,.settings label span{font-size:14px;color:var(--mute)}
+.settings input[type=range]{width:140px}
+
+/* indeling */
+.layout{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px,env(safe-area-inset-right)) 24px max(3vw,12px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.layout.has-song{grid-template-columns:minmax(0,1fr) 320px}
+@media(max-width:900px){.layout.has-song{grid-template-columns:minmax(0,1fr)}}
+.stage{display:grid;gap:12px}
+body.drop .stage{outline:3px dashed var(--felt);outline-offset:6px;border-radius:14px}
+
+/* leeg podium */
+.empty{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;border:1.5px dashed var(--line);border-radius:14px;padding:14px 16px;color:var(--mute)}
+.empty p{margin:0;max-width:60ch}.empty b{color:var(--ink)}
+
+/* notenbalk */
+.staffbox{background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);overflow:hidden}
+.staffbox canvas{display:block;width:100%;height:230px;cursor:pointer;touch-action:manipulation}
+
+/* vleugel */
+.case{background:linear-gradient(180deg,var(--lac2),var(--lac) 38%);border-radius:16px 16px 10px 10px;padding:12px clamp(6px,1.5vw,16px) clamp(10px,1.5vw,16px);
+box-shadow:0 24px 48px -20px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 6px 10px;color:#d9cfbf}
+.brand{font:500 17px Fraunces,Georgia,serif;letter-spacing:.02em;color:#e9dcc3}
+.now{font-size:14px;color:#b9ad9b;white-space:nowrap}
+.kb{display:flex;align-items:stretch;gap:6px}
+.kbin{flex:1;overflow:hidden}
+.side{min-width:32px;padding:0;border:0;border-radius:8px;background:rgba(255,255,255,.07);color:#d9cfbf;font-size:24px;line-height:1}
+.side:hover{background:rgba(255,255,255,.14)}
+.felt{height:8px;background:var(--felt);border-radius:2px 2px 0 0;box-shadow:inset 0 -2px 3px rgba(0,0,0,.4)}
+.keys{position:relative;display:flex;height:clamp(180px,26vw,260px);touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
+.w{flex:1;position:relative;background:linear-gradient(180deg,var(--ivory2),var(--ivory) 12%,var(--ivory) 88%,#d9d0bf);border:1px solid #2b2621;border-top:0;border-radius:0 0 7px 7px;
+display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;transition:background .05s,transform .05s;transform-origin:top}
+.w.on{background:linear-gradient(180deg,#d8cdb8,#f1e6cf 20%,#efe2c6);transform:scaleY(.985)}
+.b{position:absolute;top:0;height:62%;background:linear-gradient(180deg,#000,#26211d 80%,#3a332e);border-radius:0 0 5px 5px;z-index:2;
+box-shadow:0 3px 4px rgba(0,0,0,.45),inset 0 -6px 0 #15120f;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px}
+.b.on{background:linear-gradient(180deg,#000,#3b1820 85%,var(--felt));box-shadow:0 1px 2px rgba(0,0,0,.45),inset 0 -2px 0 #15120f}
+.w.midi{background:linear-gradient(180deg,var(--ivory2),color-mix(in srgb,var(--hl) 55%,var(--ivory)) 30%)}
+.b.midi{background:linear-gradient(180deg,#000,var(--hl) 75%)}
+.lab{font-size:13px;line-height:1.15;text-align:center;color:#8a7f70;pointer-events:none}
+.b .lab{color:#9b8f80;font-size:12px}
+.lab kbd{display:block;font:600 12px Figtree,sans-serif;color:var(--felt)}
+.b .lab kbd{color:#e2a5ae}
+.hidekbd .lab kbd,.keys.narrow .lab kbd{display:none}
+.keys.narrow .lab{font-size:10px}
+.hint{font-size:14px;color:var(--mute);margin:0 2px}
+
+/* stemmen */
+.voices{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:12px}
+.voices h2{font:700 22px/1.1 Fraunces,Georgia,serif;margin:0}
+.mine{display:grid;gap:8px}
+.mine label{font-size:14px;color:var(--mute)}
+.mix{display:grid;grid-template-columns:auto minmax(0,1fr) 4.5ch;align-items:center;gap:0 10px}
+.mix label{font-size:14px;color:var(--ink)}
+.mix input{width:100%}
+.mix output{font-size:14px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.mix.off{opacity:.45;pointer-events:none}
+.tracks{list-style:none;margin:0;padding:0;display:grid}
+.tracks li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:4px 8px;padding:8px 0;border-top:1px solid var(--line)}
+.tracks li.mine-row .tn::after{content:" · ik";font-weight:400;color:var(--mute);font-size:13px}
+.tracks .sw{width:14px;height:14px;border-radius:50%}
+.tn{font-weight:600;overflow-wrap:anywhere}
+.tr{grid-column:2/5;font-size:13px;color:var(--mute)}
+.tracks select{max-width:8.5em;font-size:14px}
+.tracks button{min-height:40px;min-width:64px;padding:0 10px;font-size:14px}
+.st-zacht{background:color-mix(in srgb,var(--felt) 22%,var(--bg))!important;border-color:var(--felt)!important;color:var(--ink)!important}
+.st-uit{opacity:.6}
+.tracks li.silent .tn,.tracks li.silent .sw{opacity:.4}
+
+/* afspeelbalk */
+.transport{position:sticky;bottom:0;z-index:15;background:color-mix(in srgb,var(--card) 94%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding-bottom:env(safe-area-inset-bottom)}
+.tin{max-width:1240px;margin:0 auto;padding:8px max(3vw,12px,env(safe-area-inset-right)) 8px max(3vw,12px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.tplay{flex:1 1 420px;display:flex;align-items:center;gap:8px}
+.tplay .primary{min-width:112px}
+.ptime{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute);font-size:14px}
+#seek{flex:1;min-width:80px}
+.ttempo{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#tempo{width:120px}
+.tval{white-space:nowrap;font-size:14px;color:var(--mute);min-width:9.5ch}
+.tval b{font:700 20px Fraunces,Georgia,serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.tval small{font-size:13px}
+.dots{display:inline-flex;gap:6px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line);transition:background .06s,transform .06s}
+.dots i.a{width:15px;height:15px}
+.dots i.on{background:var(--felt);transform:scale(1.15)}
+.dots i.a.on{background:var(--ink)}
+@media(max-width:600px){
+  .tplay{flex-basis:100%}.tplay .primary{min-width:96px}
+  .ttempo{width:100%}#tempo{flex:1}
+  .hint{font-size:13px}
+}
+
+/* geluidsknop */
+.sound{position:fixed;z-index:30;left:50%;bottom:max(96px,calc(env(safe-area-inset-bottom) + 96px));transform:translateX(-50%);width:auto;max-width:calc(100vw - 32px);background:var(--felt);border-color:var(--felt);color:#fff;font-size:16px;padding:0 20px;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+.sound[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.w,.dots i,.lyricline span{transition:none}.w.on{transform:none}.dots i.on{transform:none}}
+
+/* stemmenpaneel: kop met sluitknop (alleen zichtbaar als uitschuifpaneel) */
+.vhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vclose,#voicesBtn{display:none}
+
+/* tekst meelezen */
+.lyricline{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:8px 14px;font:600 clamp(18px,2.3vw,24px)/1.3 Fraunces,Georgia,serif;color:var(--ink);min-height:1.3em}
+.lyricline span{transition:color .12s}
+.lyricline .done{color:var(--mute)}
+.lyricline .on{color:var(--felt);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.ldot{display:inline-block;vertical-align:.1em;width:12px;height:12px;border-radius:50%;margin-right:10px}
+
+/* Telefoon liggend: alles op één scherm, klavier zo groot mogelijk */
+@media (orientation:landscape) and (max-height:520px){
+  .topbar{flex-wrap:nowrap;align-items:center;padding-top:max(6px,env(safe-area-inset-top));padding-bottom:6px;gap:10px}
+  .app,#songInfo{display:none}
+  .song{flex:1}
+  .song h1{font-size:20px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .actions{flex-wrap:nowrap;gap:6px}
+  .actions button,.filebtn{min-height:38px;padding:0 10px;font-size:14px}
+  .settings{max-height:calc(100dvh - 60px);overflow:auto}
+  .layout,.layout.has-song{grid-template-columns:minmax(0,1fr);gap:6px;padding-bottom:6px}
+  .stage{gap:6px}
+  .empty,.hint,.case .top{display:none}
+  .staffbox{border-radius:10px}
+  .staffbox canvas{height:96px}
+  .lyricline{padding:3px 10px;font-size:16px;border-radius:9px}
+  .has-lyrics .keys{height:clamp(76px,calc(100dvh - 276px),260px)}
+  .has-lyrics .staffbox canvas{height:86px}
+  .case{padding:6px 6px 8px;border-radius:12px}
+  .side{min-width:30px;font-size:22px}
+  .keys{height:clamp(84px,calc(100dvh - 250px),260px)}
+  .layout:not(.has-song) .keys{height:clamp(150px,calc(100dvh - 150px),320px)}
+  .tin{flex-wrap:nowrap;padding-top:4px;padding-bottom:4px;gap:8px}
+  .tplay{flex:1 1 auto}
+  .tin button{min-height:38px;font-size:14px}
+  .tplay .primary{min-width:92px}
+  #tempo,.dots{display:none}
+  .ttempo{flex-wrap:nowrap}
+  .sound{bottom:64px}
+  /* stemmen als uitschuifpaneel */
+  .voices{position:fixed;z-index:25;top:0;right:0;bottom:0;width:min(360px,88vw);overflow:auto;border-radius:14px 0 0 14px;
+    padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 16px 16px;transform:translateX(105%);transition:transform .25s ease;box-shadow:-18px 0 40px -12px rgba(0,0,0,.45)}
+  body.voices-open .voices{transform:none}
+  .vclose,#voicesBtn{display:inline-flex;align-items:center}
+}
+@media (orientation:landscape) and (max-height:520px) and (prefers-reduced-motion:reduce){.voices{transition:none}}
+
+/* klank per stem */
+.kind{display:grid;gap:6px}
+.kind>span{font-size:14px;color:var(--mute)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;min-height:40px;padding:0 8px;font-size:14px}
+
+/* Toetsen houden een pianoverhouding: smaller klavier = minder hoog, nooit lange latten */
+.keys{max-height:max(96px,calc(var(--kw,46px) * 5.6));transition:max-height .3s ease}
+@media(prefers-reduced-motion:reduce){.keys{transition:none}}
